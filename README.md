@@ -81,7 +81,7 @@ pip install -r requirements.txt
 python -m spacy download en_core_web_sm
 
 # Initialize system
-python src/main.py --init
+python src/main.py --download-data
 ```
 
 ### Running the System
@@ -296,7 +296,4 @@ python src/api.py
  ## Contributors
 
  **Ansh Agarwal**
- - IIT Guwahati
-
  **Aditya Nitin Parate**
- - IIT Guwahati

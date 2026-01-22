@@ -303,23 +303,45 @@ def main():
     """Main CLI entry point"""
     parser = argparse.ArgumentParser(description="ResQ-Verify Disaster Intelligence System")
     parser.add_argument("--init", action="store_true", help="Initialize system and database")
+    parser.add_argument("--download-data", action="store_true", help="Download historical disaster data (10k-20k records)")
+    parser.add_argument("--count", type=int, default=15000, help="Number of disaster records to download (default: 15000)")
     parser.add_argument("--load-data", type=str, help="Load historical disaster data")
     parser.add_argument("--verify-report", type=str, help="Verify a disaster report (JSON file)")
     parser.add_argument("--image", type=str, help="Image file for report verification")
     parser.add_argument("--stats", action="store_true", help="Show system statistics")
-    
+
     args = parser.parse_args()
     
+    # Handle data download command (no system initialization needed)
+    if args.download_data:
+        from data_downloader import download_historical_data
+        print("\n" + "="*70)
+        print("ResQ-Verify Historical Data Downloader")
+        print("="*70)
+        print(f"Downloading {args.count} disaster records from public APIs...")
+        print("This may take several minutes...\n")
+
+        count = download_historical_data(target_count=args.count)
+
+        print("\n" + "="*70)
+        print(f"✅ Successfully downloaded {count} disaster records!")
+        print(f"✅ Saved to: {SAMPLE_DATA['historical_disasters']}")
+        print("\nNext steps:")
+        print("  1. Initialize the system: python src/main.py --init")
+        print("  2. Start the API server: python src/api.py")
+        print("="*70)
+        return
+
     # Initialize system
     system = ResQVerifySystem(use_local_mode=True)
-    
+
     if args.init:
         print("Initializing ResQ-Verify System...")
         system.initialize_database()
         system.load_historical_data()
         print("✅ System initialized successfully")
         return
-    
+
     if args.load_data:
         system.load_historical_data(Path(args.load_data))
         return

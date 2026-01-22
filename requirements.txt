@@ -33,6 +33,4 @@ python-multipart>=0.0.6
 # Utilities
 requests>=2.31.0
 python-dotenv>=1.0.0
-
-# Optional: GPU support
-# torch with CUDA: pip install torch torchvision --index-url https://download.pytorch.org/whl/cu121
+tqdm>=4.66.0
