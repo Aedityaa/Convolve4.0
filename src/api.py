@@ -11,8 +11,8 @@ import uvicorn
 import io
 from PIL import Image
 
-from main import ResQVerifySystem
-from config import API_CONFIG
+from src.main import ResQVerifySystem
+from src.config import API_CONFIG
 
 # Initialize FastAPI app
 app = FastAPI(

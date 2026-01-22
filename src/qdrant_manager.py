@@ -14,7 +14,7 @@ import numpy as np
 from datetime import datetime
 import uuid
 
-from config import QDRANT_CONFIG, COLLECTIONS, VECTOR_DIMS
+from src.config import QDRANT_CONFIG, COLLECTIONS, VECTOR_DIMS
 
 
 class QdrantManager:

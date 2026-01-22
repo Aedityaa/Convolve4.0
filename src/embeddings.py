@@ -11,7 +11,7 @@ from PIL import Image
 from typing import Union, List
 import io
 
-from config import EMBEDDING_MODELS, VECTOR_DIMS
+from src.config import EMBEDDING_MODELS, VECTOR_DIMS
 
 
 class EmbeddingManager:

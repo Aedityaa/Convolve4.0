@@ -10,7 +10,7 @@ import spacy
 from typing import Union, List, Tuple
 import re
 
-from config import PRIVACY_CONFIG
+from src.config import PRIVACY_CONFIG
 
 
 class PrivacyProtector:

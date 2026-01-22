@@ -10,13 +10,13 @@ from pathlib import Path
 from typing import Optional
 import logging
 
-from config import LOG_CONFIG, SAMPLE_DATA
-from qdrant_manager import QdrantManager
-from embeddings import EmbeddingManager, MetadataExtractor
-from verification import VerificationEngine
-from clustering import ClusteringEngine
-from resources import ResourceRecommender
-from privacy import PrivacyProtector
+from src.config import LOG_CONFIG, SAMPLE_DATA
+from src.qdrant_manager import QdrantManager
+from src.embeddings import EmbeddingManager, MetadataExtractor
+from src.verification import VerificationEngine
+from src.clustering import ClusteringEngine
+from src.resources import ResourceRecommender
+from src.privacy import PrivacyProtector
 
 
 # Setup logging
@@ -50,7 +50,7 @@ class ResQVerifySystem:
         Args:
             use_local_mode: Use local Qdrant storage (no server needed)
         """
-        logger.info("🚀 Initializing ResQ-Verify System...")
+        logger.info("Initializing ResQ-Verify System...")
         
         # Initialize core components
         self.qdrant = QdrantManager(use_local_mode=use_local_mode)
@@ -63,11 +63,11 @@ class ResQVerifySystem:
         self.clusterer = ClusteringEngine(self.qdrant, self.embedder)
         self.recommender = ResourceRecommender(self.qdrant, self.embedder)
         
-        logger.info("✅ ResQ-Verify System initialized successfully")
+        logger.info("ResQ-Verify System initialized successfully")
     
     def initialize_database(self):
         """Initialize Qdrant collections"""
-        logger.info("📊 Initializing database collections...")
+        logger.info("Initializing database collections...")
         self.qdrant.initialize_collections()
     
     def load_historical_data(self, data_path: Optional[Path] = None):
@@ -86,7 +86,7 @@ class ResQVerifySystem:
             logger.info("Creating sample historical data...")
             self._create_sample_historical_data(data_path)
         
-        logger.info(f"📚 Loading historical disaster data from {data_path}...")
+        logger.info(f"Loading historical disaster data from {data_path}...")
         
         # Open with UTF-8 and handle empty / malformed JSON gracefully.
         with open(data_path, 'r', encoding='utf-8') as f:
@@ -121,7 +121,7 @@ class ResQVerifySystem:
             )
             count += 1
         
-        logger.info(f"✅ Loaded {count} historical disaster records")
+        logger.info(f"Loaded {count} historical disaster records")
     
     def _create_sample_historical_data(self, output_path: Path):
         """Create sample historical disaster data"""
@@ -188,7 +188,7 @@ class ResQVerifySystem:
         Returns:
             Complete analysis result
         """
-        logger.info("🔍 Processing new disaster report...")
+        logger.info("Processing new disaster report...")
         
         # Step 1: Verify report
         verification_result = self.verifier.verify_report(
@@ -262,7 +262,7 @@ class ResQVerifySystem:
             )
         }
         
-        logger.info(f"✅ Report processed: {report_id}")
+        logger.info(f"Report processed: {report_id}")
         logger.info(f"   Credibility: {verification_result['credibility_level']}")
         logger.info(f"   Cluster: {cluster_result['cluster_id']}")
         logger.info(f"   Resources recommended: {len(resource_result['recommendations'])}")
@@ -278,18 +278,18 @@ class ResQVerifySystem:
         """Generate human-readable system recommendation"""
         
         if verification["credibility_level"] == "VERY_LOW":
-            return "⚠️ LOW CREDIBILITY: This report requires manual verification before resource deployment."
+            return "LOW CREDIBILITY: This report requires manual verification before resource deployment."
         
         if verification["recycled_content_detected"]:
-            return "⚠️ MISINFORMATION DETECTED: This report contains recycled imagery from past disasters."
+            return "MISINFORMATION DETECTED: This report contains recycled imagery from past disasters."
         
         if clustering["is_new"]:
             if verification["credibility_level"] == "HIGH":
-                return f"🚨 NEW INCIDENT: High-credibility report. Immediate response recommended."
+                return f" NEW INCIDENT: High-credibility report. Immediate response recommended."
             else:
-                return "⚠️ NEW REPORT: Monitor situation and await corroborating reports."
+                return "NEW REPORT: Monitor situation and await corroborating reports."
         else:
-            return f"📍 EXISTING INCIDENT: Report added to cluster {clustering['cluster_id']} ({clustering['report_count']} reports)."
+            return f"EXISTING INCIDENT: Report added to cluster {clustering['cluster_id']} ({clustering['report_count']} reports)."
     
     def get_system_statistics(self) -> dict:
         """Get system statistics"""
@@ -324,8 +324,8 @@ def main():
         count = download_historical_data(target_count=args.count)
 
         print("\n" + "="*70)
-        print(f"✅ Successfully downloaded {count} disaster records!")
-        print(f"✅ Saved to: {SAMPLE_DATA['historical_disasters']}")
+        print(f"Successfully downloaded {count} disaster records!")
+        print(f"Saved to: {SAMPLE_DATA['historical_disasters']}")
         print("\nNext steps:")
         print("  1. Initialize the system: python src/main.py --init")
         print("  2. Start the API server: python src/api.py")
@@ -339,7 +339,7 @@ def main():
         print("Initializing ResQ-Verify System...")
         system.initialize_database()
         system.load_historical_data()
-        print("✅ System initialized successfully")
+        print("System initialized successfully")
         return
 
     if args.load_data:

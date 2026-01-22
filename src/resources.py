@@ -7,9 +7,9 @@ import numpy as np
 from typing import List, Dict, Any, Optional
 from datetime import datetime
 
-from qdrant_manager import QdrantManager
-from embeddings import EmbeddingManager
-from config import RESOURCE_TYPES
+from src.qdrant_manager import QdrantManager
+from src.embeddings import EmbeddingManager
+from src.config import RESOURCE_TYPES
 
 
 class ResourceRecommender:

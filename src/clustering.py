@@ -9,9 +9,9 @@ from datetime import datetime, timedelta
 from geopy.distance import geodesic
 import uuid
 
-from qdrant_manager import QdrantManager
-from embeddings import EmbeddingManager
-from config import VERIFICATION_THRESHOLDS, MEMORY_CONFIG
+from src.qdrant_manager import QdrantManager
+from src.embeddings import EmbeddingManager
+from src.config import VERIFICATION_THRESHOLDS, MEMORY_CONFIG
 
 
 class ClusteringEngine:

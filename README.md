@@ -270,30 +270,7 @@ python src/api.py
 # Visit http://localhost:8000/docs for interactive API testing
 ```
 
----
-
-## Technical Highlights
-
-**Why This Solution Stands Out:**
-
-1. **Production-Ready**: FastAPI + local Qdrant = deployable today
-2. **Qdrant-Centric**: 4 collections with hybrid search (semantic + metadata)
-3. **Multimodal**: CLIP + Sentence-BERT working together via Qdrant
-4. **Evolving Memory**: Incident clusters update in real-time
-5. **Zero Hallucination**: Every output grounded in Qdrant retrieval
-6. **Real Impact**: Addresses documented 30-40% misinformation rate in disasters
-7. **Privacy-First**: Face blurring + PII removal before any processing
-8. **Evidence-Based**: All recommendations cite historical Qdrant matches
-
-**Novel Contributions:**
-- Recycled disaster image detection (first-of-its-kind)
-- Geographic + semantic + temporal clustering in single Qdrant workflow
-- Privacy protection integrated into verification pipeline
-- Evidence-traced resource recommendations
- 
- ---
-
  ## Contributors
 
- **Ansh Agarwal**
- **Aditya Nitin Parate**
+- **Ansh Agarwal**
+- **Aditya Nitin Parate**

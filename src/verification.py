@@ -7,10 +7,10 @@ import numpy as np
 from typing import Dict, List, Optional, Any
 from datetime import datetime, timedelta
 
-from qdrant_manager import QdrantManager
-from embeddings import EmbeddingManager, MetadataExtractor
-from privacy import PrivacyProtector
-from config import VERIFICATION_THRESHOLDS
+from src.qdrant_manager import QdrantManager
+from src.embeddings import EmbeddingManager, MetadataExtractor
+from src.privacy import PrivacyProtector
+from src.config import VERIFICATION_THRESHOLDS
 
 
 class VerificationEngine:

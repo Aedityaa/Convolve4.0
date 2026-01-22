@@ -27,7 +27,7 @@ import requests
 from tqdm import tqdm
 
 # Local imports
-from config import DATA_DIR, SAMPLE_DATA
+from src.config import DATA_DIR, SAMPLE_DATA
 
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
