@@ -20,6 +20,15 @@ from privacy import PrivacyProtector
 
 
 # Setup logging
+try:
+    # On Windows, configure std streams to UTF-8 so emoji/log messages don't raise
+    # UnicodeEncodeError when writing to the console.
+    sys.stdout.reconfigure(encoding="utf-8")
+    sys.stderr.reconfigure(encoding="utf-8")
+except Exception:
+    # reconfigure may not be available in some environments; ignore if it fails
+    pass
+
 logging.basicConfig(
     level=LOG_CONFIG["level"],
     format=LOG_CONFIG["format"],
@@ -71,15 +80,26 @@ class ResQVerifySystem:
         if data_path is None:
             data_path = SAMPLE_DATA["historical_disasters"]
         
-        if not data_path.exists():
-            logger.warning(f"Historical data file not found: {data_path}")
+        # Create sample data if file doesn't exist OR is empty
+        if not data_path.exists() or data_path.stat().st_size == 0:
+            logger.warning(f"Historical data file not found or empty: {data_path}")
             logger.info("Creating sample historical data...")
             self._create_sample_historical_data(data_path)
         
         logger.info(f"📚 Loading historical disaster data from {data_path}...")
         
-        with open(data_path, 'r') as f:
-            historical_data = json.load(f)
+        # Open with UTF-8 and handle empty / malformed JSON gracefully.
+        with open(data_path, 'r', encoding='utf-8') as f:
+            try:
+                historical_data = json.load(f)
+            except json.JSONDecodeError:
+                logger.warning(f"Historical data file is empty or malformed: {data_path}. Using empty dataset.")
+                historical_data = []
+
+        # Ensure we have a list to iterate over
+        if not isinstance(historical_data, list):
+            logger.warning(f"Historical data format unexpected (not a list): {data_path}. Converting to empty list.")
+            historical_data = []
         
         count = 0
         for disaster in historical_data:

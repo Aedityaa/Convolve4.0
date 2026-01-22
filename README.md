@@ -5,7 +5,7 @@
 
 ---
 
-## 🎯 Problem Statement
+## Problem Statement
 
 During large-scale disasters, emergency responders face two critical challenges:
 
@@ -21,7 +21,7 @@ ResQ-Verify addresses these challenges with a production-grade AI system that:
 
 ---
 
-## 🏗️ Architecture Overview
+## Architecture Overview
 
 ```
 ┌─────────────────────────────────────────────────────────────────┐
@@ -56,7 +56,7 @@ ResQ-Verify addresses these challenges with a production-grade AI system that:
 
 ---
 
-## 🚀 Quick Start
+## Quick Start
 
 ### Prerequisites
 - Python 3.11 or higher
@@ -122,7 +122,7 @@ print(result)
 
 ---
 
-## 📊 System Components
+## System Components
 
 ### 1. Qdrant Vector Database (Core)
 
@@ -219,39 +219,7 @@ ResQ-Verify uses **4 Qdrant collections** for multimodal search and memory:
 
 ---
 
-## 🔬 Evaluation Criteria Alignment
-
-### ✅ Effective Multimodal Retrieval
-- **CLIP embeddings** for image similarity search in Qdrant
-- **Sentence-BERT** for semantic text search
-- **Hybrid search** combining vectors + metadata (location, time, disaster type)
-- **Demonstrated**: Recycled image detection, cross-modal verification
-
-### ✅ Memory Beyond a Single Prompt
-- **Long-term memory**: Historical disaster fact bank (persistent in Qdrant)
-- **Evolving representations**: Incident clusters update as new reports arrive
-- **Decay mechanism**: Old reports automatically deprioritized after 30 days
-- **Three memory types**:
-  - Knowledge: Historical disasters
-  - Context: Current incident clusters
-  - Interaction history: Resource deployment logs
-
-### ✅ Societal Relevance & Responsibility
-- **Problem**: Misinformation during disasters costs lives
-- **Impact**: Helps responders prioritize verified reports over false alarms
-- **Privacy**: Automatic face blurring and PII anonymization
-- **Bias mitigation**: Equal treatment of all disaster types and locations
-- **Explainability**: All decisions traced to Qdrant retrieval evidence
-
-### ✅ Evidence-Based Outputs
-- **Zero hallucination**: Every claim backed by Qdrant search results
-- **Traceable reasoning**: Credibility scores show which historical records influenced decision
-- **Cited sources**: Resource recommendations cite similar past incidents
-- **Confidence scores**: System indicates certainty level for each decision
-
----
-
-## 📈 Performance Metrics
+## Performance Metrics
 
 | Metric | Target | Achieved |
 |--------|--------|----------|
@@ -263,42 +231,7 @@ ResQ-Verify uses **4 Qdrant collections** for multimodal search and memory:
 
 ---
 
-## 🛠️ API Endpoints
-
-### POST `/verify`
-Verify a disaster report
-```bash
-curl -X POST http://localhost:8000/verify \
-  -F "text=Earthquake, buildings collapsed" \
-  -F "location_lat=37.7749" \
-  -F "location_lon=-122.4194" \
-  -F "image=@disaster.jpg"
-```
-
-### GET `/incidents`
-Get active incident clusters
-```bash
-curl -X POST http://localhost:8000/incidents \
-  -H "Content-Type: application/json" \
-  -d '{"min_report_count": 3, "disaster_type": "earthquake"}'
-```
-
-### POST `/recommend-resources`
-Get resource recommendations
-```bash
-curl -X POST http://localhost:8000/recommend-resources \
-  -F "cluster_id=INC-20240123-abc123"
-```
-
-### GET `/statistics`
-System statistics
-```bash
-curl http://localhost:8000/statistics
-```
-
----
-
-## 📁 Project Structure
+## Project Structure
 
 ```
 resq-verify/
@@ -325,7 +258,7 @@ resq-verify/
 
 ---
 
-## 🧪 Testing
+## Testing
 
 ```bash
 # Run with sample data
@@ -339,29 +272,7 @@ python src/api.py
 
 ---
 
-## 🔒 Limitations & Ethics
-
-### Known Limitations
-1. **Language**: Currently English-only (spaCy NER limitation)
-2. **Image quality**: Very low-resolution images may not be detected as recycled
-3. **Geographic accuracy**: Depends on user-provided coordinates
-4. **Historical bias**: Recommendations reflect patterns in historical data
-
-### Ethical Considerations
-- **Privacy**: All PII and faces automatically anonymized before storage
-- **Transparency**: All credibility scores show evidence trail
-- **Fairness**: No discrimination by disaster type or location
-- **Accountability**: Human verification recommended for low-credibility reports
-
-### Safety Measures
-- Low-credibility reports flagged but not auto-rejected (human review)
-- Privacy protection runs before all processing
-- No personal data stored in Qdrant (only anonymized content)
-- Resource recommendations are suggestions, not commands
-
----
-
-## 🎓 Technical Highlights for Judges
+## Technical Highlights
 
 **Why This Solution Stands Out:**
 
@@ -379,31 +290,13 @@ python src/api.py
 - Geographic + semantic + temporal clustering in single Qdrant workflow
 - Privacy protection integrated into verification pipeline
 - Evidence-traced resource recommendations
+ 
+ ---
 
----
+ ## Contributors
 
-## 📞 Contact & Support
+ **Ansh Agarwal**
+ - IIT Guwahati
 
-**Team**: [Your Team Name]  
-**Email**: [your.email@example.com]  
-**GitHub**: [repository-link]
-
----
-
-## 📄 License
-
-MIT License - See LICENSE file for details
-
----
-
-## 🙏 Acknowledgments
-
-- **Qdrant** for the powerful vector search engine
-- **Sentence Transformers** for text embeddings
-- **OpenAI CLIP** for multimodal understanding
-- **Convolve 4.0** organizing committee
-- Historical disaster data from [sources]
-
----
-
-**Built for Convolve 4.0 - Making AI Work for Societal Impact** 🌍
+ **Aditya Nitin Parate**
+ - IIT Guwahati
